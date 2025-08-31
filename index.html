@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DNA Landing Page</title>
+  <!-- Particles.js -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <!-- Spline Viewer -->
+  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.51/build/spline-viewer.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      font-family: Arial, sans-serif;
+      background: #000;
+      overflow-y: hidden;
+    }
+
+    .particles {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    .spline-dna {
+      position: absolute;
+      width: 100%;
+      height: 200vh;
+      top: -50%;
+      left: -30%;
+      z-index: 0;
+      transform-origin: center center;
+      transition: transform 0.5s ease, left 2s ease-in-out;
+    }
+
+    .spline-dna-moved {
+      left: 10%;
+    }
+
+    .video::-webkit-media-controls { 
+  display: none !important; 
+}
+.video::-moz-media-controls { 
+  display: none !important; 
+}
+
+    .container, .container2, .container3 {
+      position: absolute;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    /* ===== Animações combinadas ===== */
+    @keyframes techno-slide-right {
+      0% {
+        transform: translateX(100%) scale(1);
+        text-shadow: 0 0 5px #00BFFF, 0 0 10px #00BFFF;
+        opacity: 0;
+      }
+      50% {
+        transform: translateX(45%) scale(1.02);
+        text-shadow: 0 0 10px #00BFFF, 0 0 40px #00BFFF;
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateX(45%) scale(1);
+        text-shadow: 0 0 5px #00BFFF, 0 0 10px #00BFFF;
+        opacity: 1;
+      }
+    }
+
+    @keyframes techno-slide-left {
+      0% {
+        transform: translateX(-100%) scale(1);
+        text-shadow: 0 0 5px #00BFFF, 0 0 10px #00BFFF;
+        opacity: 0;
+      }
+      50% {
+        transform: translateX(-40%) scale(1.02);
+        text-shadow: 0 0 10px #00BFFF, 0 0 40px #00BFFF;
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateX(-40%) scale(1);
+        text-shadow: 0 0 5px #00BFFF, 0 0 10px #00BFFF;
+        opacity: 1;
+      }
+    }
+
+    .texto1, .texto2, .texto3 {
+      line-height: 1.3;
+      color: #fff;
+      padding: 3%;
+      font-size: 2.4rem;
+      max-width: 40%;
+      background-color: rgba(19, 19, 19, 0.4);
+      border-radius: 30px;
+    }
+
+    .texto1 { animation: techno-slide-right 3s ease-out forwards; }
+    .texto2 { animation: techno-slide-left 3.5s ease-out forwards; }
+    .texto3 { animation: techno-slide-right 4s ease-out forwards; }
+
+    .video {
+      margin-top: 20px;
+      width: 40%;
+      max-width: 700px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+      animation: techno-slide-right 4s ease-out forwards;
+    }
+
+    @media (max-width: 768px) {
+      .texto1, .texto2, .texto3 { font-size: 1.4rem; max-width: 80%; }
+      .video { width: 90%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Partículas -->
+  <div id="particles-js" class="particles"></div>
+
+  <!-- Cena do Spline -->
+  <div id="spline-container" class="spline-dna">
+    <spline-viewer id="spline-viewer"
+      url="https://prod.spline.design/ACUIhUiWyEBQ7Qdn/scene.splinecode">
+    </spline-viewer>
+  </div>
+
+  <!-- Conteúdo dinâmico -->
+  <div id="container1" class="container" style="display: none;">
+    <div class="texto1">
+      O QUE É DNA? <br><br>
+      O DNA é a molécula que guarda toda a informação genética da maioria dos seres vivos,
+      funcionando como o “código da vida”.
+    </div>
+  </div>
+
+  <div id="container2" class="container2" style="display: none;">
+    <div class="texto2">
+      COMPOSIÇÃO <br><br>
+      Formado por nucleotídeos, o DNA possui a famosa estrutura de dupla hélice.
+      É nela que se encontra o "manual de instruções" da vida.
+    </div>
+  </div>
+
+  <div id="container3" class="container3" style="display: none;">
+    <div class="texto3">
+      O DNA guarda as instruções para a vida.
+    </div>
+    <video class="video" autoplay muted controls>
+      <source src="videosdas.mp4" type="video/mp4">
+      Seu navegador não suporta vídeo.
+    </video>
+  </div>
+
+  <script>
+    // ===== Config do Particles.js =====
+    particlesJS("particles-js", {
+      "particles": {
+        "number": { "value": 315, "density": { "enable": true, "value_area": 800 } },
+        "color": { "value": "#25639b" },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.5 },
+        "size": { "value": 5, "random": true },
+        "line_linked": { "enable": false },
+        "move": { "enable": true, "speed": 2, "direction": "bottom-right", "out_mode": "out" }
+      },
+      "interactivity": {
+        "events": {
+          "onclick": { "enable": true, "mode": "repulse" },
+          "resize": true
+        },
+        "modes": {
+          "repulse": { "distance": 200, "duration": 0.4 }
+        }
+      },
+      "retina_detect": true
+    });
+
+    // ===== Sequência de eventos =====
+    window.onload = () => {
+      const spline = document.getElementById("spline-container");
+
+      setTimeout(() => {
+        document.getElementById("container1").style.display = "flex";
+        spline.style.transform = "scale(0.8)";
+      }, 3000);
+
+      setTimeout(() => {
+        document.getElementById("container1").style.display = "none";
+        document.getElementById("container2").style.display = "flex";
+        spline.style.transform = "scale(1.2)";
+        spline.classList.add("spline-dna-moved");
+      }, 8000);
+
+      setTimeout(() => {
+        document.getElementById("container2").style.display = "none";
+        document.getElementById("container3").style.display = "flex";
+        spline.style.transform = "scale(0.8)";
+        spline.classList.remove("spline-dna-moved");
+      }, 26000);
+    };
+  </script>
+</body>
+</html>
